@@ -393,3 +393,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 32px; }
   .site-nav .brand-name { opacity: 1; transform: none; }
   .mark { display: none; }
 }
+
+/* Keep the section outline for keyboard navigation only. */
+#profile:focus:not(:focus-visible) { outline: none; }
+#profile:focus-visible { outline: 2px solid #3459be; outline-offset: 3px; }

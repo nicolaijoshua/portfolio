@@ -1,6 +1,19 @@
 (() => {
   const { layout } = document.documentElement.dataset;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Keep the address shareable after using the in-page introduction.
+  const profile = document.getElementById('profile');
+  const introLink = document.querySelector('.intro a[href="#profile"]');
+  if (profile && introLink) {
+    introLink.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      profile.focus({ preventScroll: true });
+      profile.scrollIntoView({ block: 'start' });
+    });
+  }
+
   const demo = document.querySelector('video');
   if (demo) {
     demo.autoplay = !reduced.matches;
